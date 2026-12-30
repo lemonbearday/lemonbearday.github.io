@@ -389,7 +389,7 @@
     box-shadow: 0 6px 16px -12px rgba(74, 54, 36, .4);
   }
 
-  /* cover: '처음부터 자동 보기' — secondary honey-outline pill beside the gold button */
+  /* cover: '자동 보기' — secondary honey-outline pill beside the gold button */
   .btn-show {
     background: var(--sheet);
     color: var(--gold-ink);
@@ -1217,7 +1217,7 @@
     .dot[aria-current="true"] i { width: 20px; }
   }
 
-  /* ---------- auto show pill (처음부터 자동 보기) ---------- */
+  /* ---------- auto show pill (자동 보기) ---------- */
 
   .show-pill {
     position: fixed;
@@ -1549,10 +1549,10 @@
           <button class="btn btn-show" id="coverAutoBtn" type="button" aria-pressed="false">
             <svg class="ico-show-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19.2 12z" fill="currentColor"/></svg>
             <svg class="ico-show-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2.2" fill="currentColor"/></svg>
-            <span id="coverAutoLabel">처음부터 자동 보기</span>
+            <span id="coverAutoLabel">자동 보기</span>
           </button>
         </div>
-        <p class="cover-hint">‘처음부터 자동 보기’를 누르면 손대지 않아도 11쪽까지 차례로 넘어가요.</p>
+        <p class="cover-hint">‘자동 보기’를 누르면 표지 다음 쪽부터 손대지 않아도 11쪽까지 차례로 넘어가요.</p>
         <p class="tiny-note">강의 시연용 가상 학급 · AI 생성 예시 이미지</p>
       </div>
     </article>
@@ -2127,7 +2127,7 @@
 
   updateAutoUI();
 
-  /* ---------- 처음부터 자동 보기 (hands-free show: cover → page 11) ---------- */
+  /* ---------- 자동 보기 (hands-free show: page 2 → page 11) ---------- */
 
   var coverAutoBtn = document.getElementById('coverAutoBtn');
   var coverAutoLabel = document.getElementById('coverAutoLabel');
@@ -2174,7 +2174,7 @@
 
   function updateShowUI() {
     if (coverAutoBtn) coverAutoBtn.setAttribute('aria-pressed', autoShow ? 'true' : 'false');
-    if (coverAutoLabel) coverAutoLabel.textContent = autoShow ? '자동 보기 멈추기' : '처음부터 자동 보기';
+    if (coverAutoLabel) coverAutoLabel.textContent = autoShow ? '자동 보기 멈추기' : '자동 보기';
   }
 
   /* called by apply() right after the narration of page idx has been started */
@@ -2256,8 +2256,9 @@
     }
     if (showPillLabel) showPillLabel.textContent = '자동 보기 중 · 멈추기';
 
-    /* always start at the cover and read p01.mp3 straight away */
-    apply(0, current > 0 ? 'prev' : 'next', true);
+    /* the cover has already been read: jump straight to page 2 and start p02.mp3 */
+    var from = current > 1 ? 'prev' : 'next';
+    apply(1, from, true);
   }
 
   function stopAutoShow() {
